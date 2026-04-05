@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DT-Pranic Beasts | Dragon Temple Codex</title>
+<meta name="description" content="Interactive 3D Bestiary of the Dragon Temple Pranic Beasts – Explore 28 mythic creatures">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+<div id="loader"><div class="loader-content"><div class="loader-glyph">☉</div><h1>DT-Pranic Beasts</h1><p>Channeling Prāṇa Energy...</p><div class="loader-bar"><div class="loader-fill"></div></div></div></div>
+<header id="main-header">
+  <div class="header-left"><span class="glyph">☉</span><h1>DT-Pranic Beasts</h1></div>
+  <nav id="filter-nav"></nav>
+  <button id="arena-nav-btn" class="arena-nav-glow" onclick="document.getElementById('arena-section').scrollIntoView({behavior:'smooth'})">⚔ Arena</button>
+</header>
+<section id="hero"><div class="hero-text"><h2>The Dragon Temple Codex</h2><p>A Scientific Compendium of Prānic Beasts within the Dragon Temple Ecosystem</p><p class="hero-sub">30 Mythic Creatures · 5 Threat Classes · Infinite Power</p></div></section>
+<section id="threat-overview"><h2 class="section-heading">⚔ Threat Hierarchy</h2><div id="threat-cards"></div></section>
+<div id="search-container"><input type="text" id="search-bar" placeholder="🔍 Search beasts by name or class..." autocomplete="off" /></div>
+<main id="beast-grid"></main>
+<div id="beast-modal" class="modal hidden">
+  <div class="modal-backdrop"></div>
+  <div class="modal-content">
+    <button id="modal-close">✕</button>
+    <canvas id="modal-canvas"></canvas>
+    <div class="modal-body">
+      <div class="modal-image-wrap">
+        <div class="modal-img-3d-wrap">
+          <img id="modal-img" src="" alt="">
+        </div>
+      </div>
+      <div class="modal-info">
+        <span id="modal-class" class="threat-badge"></span>
+        <h2 id="modal-name"></h2>
+        <p id="modal-desc"></p>
+        <div class="stats-grid">
+          <div class="stat-card"><h4>Prāṇa Flow</h4><div class="stat-bar"><div id="stat-prana" class="stat-fill prana"></div></div><span id="stat-prana-val" class="stat-val"></span></div>
+          <div class="stat-card"><h4>Combat Power</h4><div class="stat-bar"><div id="stat-combat" class="stat-fill combat"></div></div><span id="stat-combat-val" class="stat-val"></span></div>
+          <div class="stat-card"><h4>Threat Level</h4><div class="stat-bar"><div id="stat-threat" class="stat-fill threat"></div></div><span id="stat-threat-val" class="stat-val"></span></div>
+        </div>
+        <h3 class="sec-title">⚡ Abilities</h3><div id="modal-abilities"></div>
+        <h3 class="sec-title">🔗 Relations</h3><p id="modal-relations"></p>
+        <h3 class="sec-title">📜 Lore</h3><p id="modal-lore"></p>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ═══════ ARENA BATTLE SIMULATOR ═══════ -->
+<section id="arena-section">
+  <h2 class="section-heading arena-title">⚔ Arena Battle Simulator</h2>
+  <p class="arena-subtitle">Select two Prānic Beasts and simulate mythic combat</p>
+  <div class="arena-container">
+    <div class="arena-fighter arena-left">
+      <h3>Challenger</h3>
+      <select id="arena-select-1" class="arena-select"></select>
+      <div class="arena-card" id="arena-card-1"></div>
+    </div>
+    <div class="arena-vs">
+      <div class="vs-glyph">VS</div>
+      <button id="arena-fight-btn" class="arena-fight-btn">⚡ SIMULATE BATTLE</button>
+    </div>
+    <div class="arena-fighter arena-right">
+      <h3>Opponent</h3>
+      <select id="arena-select-2" class="arena-select"></select>
+      <div class="arena-card" id="arena-card-2"></div>
+    </div>
+  </div>
+  <div id="arena-result" class="arena-result hidden"></div>
+  <div id="battle-log" class="battle-log hidden"></div>
+</section>
+<footer><p>Dragon Temple Codex © 2026 · DT-Pranic Beasts · All Rights Reserved</p></footer>
+<script src="app.js"></script>
+</body>
+</html>
